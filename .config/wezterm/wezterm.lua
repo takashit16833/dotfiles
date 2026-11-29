@@ -7,7 +7,7 @@ config.enable_kitty_keyboard = true
 
 -- 左右のOptionを特殊文字に合成せず、修飾キーとして扱う。
 config.send_composed_key_when_left_alt_is_pressed = false
-config.send_composed_key_when_right_alt_is_pressed = false
+config.send_composed_key_when_right_alt_is_pressed = true
 
 -- 選択状態は Emacs と共有し、ファイルの変更を検知して配色を再読み込みする。
 -- 未選択・未対応の名前の場合は、従来の Retro Hacker Blue を使用する。
