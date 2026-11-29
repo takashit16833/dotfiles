@@ -190,6 +190,15 @@ config.mouse_bindings = {
 -- または実機確認でWezTermが修飾情報を失うことを確認したキーだけを扱う。
 -- 2026-10-04にWezTerm + Lem(ncurses)で一つずつ外して確認済み。
 config.keys = {
+  -- Mac JISのOption+¥はバックスラッシュ入力に使う。
+  -- Option+G/Z等はAlt操作のまま維持するため、左右Optionの文字合成は無効のままにする。
+  -- 実機ログ: raw_code=93, modifiers=ALT|RIGHT_ALT
+  {
+    key = "raw:93",
+    mods = "ALT",
+    action = wezterm.action.SendString("\\"),
+  },
+
   -- Deleteはこの指定を外すとLemでBackspaceとして認識されるため明示的に送る。
   { key = "Delete", action = wezterm.action.SendKey { key = "Delete" } },
 
