@@ -82,9 +82,9 @@
     // Noctis Blue の背景画像の有効・無効
     "noctisBlue.wallpaper.enabled": true,
     // メインの背景画像
-    "noctisBlue.wallpaper.image": "/Users/takashi/workspace/pictures/02.jpg",
+    "noctisBlue.wallpaper.image": "/Users/takashi/workspace/pictures/41.jpeg",
     // 2枚目の画像（不要なら空文字）
-    "noctisBlue.wallpaper.alternateImage": "/Users/takashi/workspace/pictures/01.jpg",
+    // "noctisBlue.wallpaper.alternateImage": "/Users/takashi/workspace/pictures/05.webp",
     // 画像の切り替え方法
     "noctisBlue.wallpaper.switchMode": "orientation",
     // 画像に乗算する色（白なら元画像の色を維持）
@@ -92,17 +92,32 @@
     "terminal.integrated.enableImages": true,
     // Noctis Blue の領域別透過
     "noctisBlue.opacity": {
-        "editor": 0.95,
-        "gutter": 0.95,
-        "minimap": 0.95,
-        "tabs": 0.3,
+        "editor": 0.9,
+        "gutter": 0.5,
+        "minimap": 0.5,
+        "tabs": 0.5,
         "breadcrumbs": 0.3,
-        "sidebar": 0.95,
-        "panel": 0.95,
-        "auxiliaryBar": 0.86,
-        "chrome": 0.95,
-        "gap": 0.95
+        "sidebar": 0.9,
+        "panel": 0.9,
+        "auxiliaryBar": 0.9,
+        "chrome": 0.9,
+        "gap": 0.9
     },
     "security.workspace.trust.untrustedFiles": "open",
-    "workbench.colorTheme": "Noctis Blue One Dark"
+    "workbench.colorTheme": "Noctis Blue Transparent",
+    "[shellscript]": {
+        "editor.defaultFormatter": "foxundermoon.shell-format",
+        "editor.formatOnSave": true,
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true,
+        "editor.detectIndentation": false
+    },
+    "shellformat.flag": "-i 2",
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports.ruff": "explicit"
+        }
+    },
 }
