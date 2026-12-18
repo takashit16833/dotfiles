@@ -45,7 +45,7 @@ if override_file then
   local override_name = (override_file:read("*l") or ""):match("^%s*(.-)%s*$")
   override_file:close()
   if override_name ~= "" then
-    if themes[override_name] then
+    if override_name == "default" or themes[override_name] then
       selected_theme = override_name
     else
       wezterm.log_warn("Unknown WezTerm theme: " .. override_name)
@@ -53,23 +53,21 @@ if override_file then
   end
 end
 
-local colors = themes[selected_theme] or themes["retro-hacker-blue"]
-local background = colors.background
-local tab_bar_transparent = colors.tab_bar.background
-local tab_active_background = colors.tab_bar.active_tab.bg_color
-local tab_active_foreground = colors.tab_bar.active_tab.fg_color
-local tab_inactive_background = colors.tab_bar.inactive_tab.bg_color
-local tab_inactive_foreground = colors.tab_bar.inactive_tab.fg_color
+-- default では色を指定せず、WezTerm 本来の配色を使用する。
+local use_default_colors = selected_theme == "default"
+local colors
+if not use_default_colors then
+  colors = themes[selected_theme] or themes["retro-hacker-blue"]
+  config.colors = colors
 
-config.colors = colors
-
--- macOS のタイトルバーを端末の背景に馴染ませる。
-config.window_frame = {
-  active_titlebar_bg = background,
-  inactive_titlebar_bg = background,
-  active_titlebar_border_bottom = background,
-  inactive_titlebar_border_bottom = background,
-}
+  -- macOS のタイトルバーを端末の背景に馴染ませる。
+  config.window_frame = {
+    active_titlebar_bg = colors.background,
+    inactive_titlebar_bg = colors.background,
+    active_titlebar_border_bottom = colors.background,
+    inactive_titlebar_border_bottom = colors.background,
+  }
+end
 
 -- 四隅のパディングをなすく
 config.window_padding = {
@@ -108,8 +106,16 @@ wezterm.on("format-tab-title", function(tab, _, _, _, _, max_width)
     end
   end
 
-  local tab_background = tab.is_active and tab_active_background or tab_inactive_background
-  local tab_foreground = tab.is_active and tab_active_foreground or tab_inactive_foreground
+  -- 標準配色ではタブの文字列だけを返し、色は WezTerm に任せる。
+  if use_default_colors then
+    return wezterm.truncate_right(title, max_width)
+  end
+
+  local tab_colors = colors.tab_bar
+  local tab_bar_transparent = tab_colors.background
+  local tab_color = tab.is_active and tab_colors.active_tab or tab_colors.inactive_tab
+  local tab_background = tab_color.bg_color
+  local tab_foreground = tab_color.fg_color
   local intensity = tab.is_active and "Bold" or "Normal"
   title = wezterm.truncate_right(title, math.max(1, max_width - 5))
 
@@ -457,10 +463,17 @@ for _, workspace in ipairs(workspaces) do
   end
 end
 
--- 背景の文字部分の透過率は共通設定として維持する。
-config.text_background_opacity = 0.5
 require("modules.workspace").setup(wezterm, config, workspaces)
-require("modules.background").setup(wezterm, workspaces, background)
+
+-- 標準配色では背景画像と文字背景の透過も無効にする。
+-- 背景処理は登録し、切り替え前のウィンドウの背景上書きも解除する。
+if use_default_colors then
+  config.text_background_opacity = 1.0
+  require("modules.background").setup(wezterm, { background_enabled = false })
+else
+  config.text_background_opacity = 0.5
+  require("modules.background").setup(wezterm, workspaces, colors.background)
+end
 
 -- コピーモードの移動キー。
 local act = wezterm.action

@@ -39,7 +39,20 @@ cp -n ~/workspace/dotfiles/.config/wezterm/workspaces.example.lua \
 ## WezTerm だけ配色を切り替える
 
 通常は Emacs と共有する `~/.config/retro-theme` の選択を使う。
-新しい **Noctis Blue One Dark** 配色を WezTerm だけで試すには、次を実行する。
+
+WezTerm 本来の標準配色に戻すには、次を実行する。
+
+```bash
+mkdir -p ~/.config/wezterm-local
+printf '%s\n' 'default' > ~/.config/wezterm-local/theme
+```
+
+`default` は独自の配色・背景画像・文字背景の透過を使わない。
+ワークスペースの設定やキー操作は変更しない。背景画像の登録内容も残る。
+
+従来のテーマを使う場合は、同じファイルに `retro-hacker-blue`、
+`one-dark-blue` または `noctis-blue-one-dark` を指定する。
+**Noctis Blue One Dark** 配色に切り替える例：
 
 ```bash
 mkdir -p ~/.config/wezterm-local
